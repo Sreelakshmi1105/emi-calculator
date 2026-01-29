@@ -1,0 +1,94 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center emi-bg">
+
+  <div class="row w-100 justify-content-center">
+
+    <!-- LEFT: FORM CARD -->
+    <div class="col-md-6 col-lg-5 mb-4 mb-md-0">
+      <div class="card glass-card border-0 shadow-lg rounded-4">
+
+        <div class="card-body p-4">
+
+          <h3 class="fw-bold text-white mb-1">EMI Calculator</h3>
+          <p class="text-light opacity-75 mb-4">
+            Calculate your loan EMI instantly
+          </p>
+
+          <!-- LOAN -->
+          <div class="mb-3">
+            <label class="form-label text-white fw-semibold">Loan Amount</label>
+            <div class="input-group input-group-lg">
+              <span class="input-group-text">₹</span>
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="loanAmount"
+                placeholder="500000"
+              >
+            </div>
+          </div>
+
+          <!-- INTEREST -->
+          <div class="mb-3">
+            <label class="form-label text-white fw-semibold">Interest Rate</label>
+            <div class="input-group input-group-lg">
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="interestRate"
+                placeholder="8.5"
+              >
+              <span class="input-group-text">%</span>
+            </div>
+          </div>
+
+          <!-- TENURE -->
+          <div class="mb-4">
+            <label class="form-label text-white fw-semibold">Tenure</label>
+            <div class="input-group input-group-lg">
+              <input
+                type="number"
+                class="form-control"
+                [(ngModel)]="tenure"
+                placeholder="5"
+              >
+              <span class="input-group-text">Years</span>
+            </div>
+          </div>
+
+          <button
+            class="btn btn-warning btn-lg w-100 fw-bold"
+            (click)="calculateEMI()"
+          >
+            Calculate EMI
+          </button>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULT CARD -->
+    <div class="col-md-4 col-lg-3">
+      <div class="card border-0 shadow-lg rounded-4 text-center p-4">
+
+        <h5 class="fw-bold mb-2">Monthly EMI</h5>
+
+        <div *ngIf="emi; else emptyState">
+          <h1 class="fw-bold text-primary">
+            ₹ {{ emi | number:'1.2-2' }}
+          </h1>
+          <p class="text-muted mb-0">
+            Payable every month
+          </p>
+        </div>
+
+        <ng-template #emptyState>
+          <p class="text-muted">
+            Enter values to calculate EMI
+          </p>
+        </ng-template>
+
+      </div>
+    </div>
+
+  </div>
+</div>

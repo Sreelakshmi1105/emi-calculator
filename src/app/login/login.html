@@ -1,0 +1,61 @@
+<div class="container-fluid min-vh-100 d-flex align-items-center justify-content-center bg-gradient">
+
+  <div class="card shadow-lg border-0 col-md-4 col-lg-3 p-0 rounded-4 overflow-hidden">
+
+    <!-- HEADER -->
+    <div class="text-center py-4 text-white"
+         style="background: linear-gradient(135deg, #4e581b, #9a9d36);">
+      <h3 class="fw-bold mb-1">LOGIN</h3>
+      
+    </div>
+
+    <!-- BODY -->
+    <div class="card-body p-4">
+
+      <!-- EMAIL -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Email Address</label>
+        <div class="input-group input-group-lg">
+          
+          <input
+            type="email"
+            class="form-control"
+            [(ngModel)]="email"
+            placeholder="example@email.com"
+          >
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Password</label>
+        <div class="input-group input-group-lg">
+          
+          <input
+            type="password"
+            class="form-control"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+          >
+        </div>
+      </div>
+
+      <!-- BUTTON -->
+      <button
+        class="btn btn-warning btn-lg w-100 fw-bold rounded-3"
+        (click)="login()"
+      >
+        Login
+      </button>
+
+      <!-- FOOTER -->
+      <p class="text-center mt-3 mb-0 text-muted">
+        Don’t have an account?
+        <a routerLink="/register" class="fw-semibold text-primary">
+          Register here
+        </a>
+      </p>
+
+    </div>
+  </div>
+</div>
